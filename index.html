@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSUN Map Quiz</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main class="app-shell">
+        <section class="quiz-panel">
+            <h1>CSUN Map Quiz</h1>
+            <p class="instructions">
+                Double-click the map where you think the requested campus location is.
+                <!--permanently staying instructions-->
+            </p>
+
+            <div class="status-card">
+                <p class="round-label">Round <span id="round-number">1</span> of 5</p>
+                <h2 id="location-question">Loading map...</h2>
+                <!-- in case map takes time to load, show progress attempt-->
+                <p id="feedback" class="feedback" aria-live="polite">
+                </p>
+            </div>
+
+            <div class="scoreboard">
+                <div><span>Correct</span><strong id="correct-score">0</strong></div>
+                <div><span>Incorrect</span><strong id="incorrect-score">0</strong></div>
+                <div><span>Time</span><strong id="timer">00:00</strong></div>
+            </div>
+            <!--scoreboard for correct and time, bolded-->
+
+            <button id="new-game-button" type="button">Start New Game</button>
+
+            <div class="high-score" aria-live="polite">
+                Best score: <span id="high-score">0/5</span>
+            </div>
+
+            <details class="help-box">
+                <summary>Troubleshooting</summary>
+                <p>Do not try to drag or zoom the map. Double-click once per round to reveal your guess. The target area is revealed after each guess, right or wrong.</p>
+                <!--Troubleshooting info, based on mechanics and instructions given for project-->
+            </details>
+        </section>
+
+        <section id="map" aria-label="Google map of California State University, Northridge"></section>
+    </main>
+
+    <script src="script.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js">
+    //External library for confetti import
+    </script>
+    <script async defer
+        src="https://maps.googleapis.com/maps/api/js?key=AIzaSyAvSDAgST6FvljOC1vebwUTFY1tqTAaWag&callback=initMap">
+    //AIzaSyAvSDAgST6FvljOC1vebwUTFY1tqTAaWag is my (demo) key
+    //External library for Google Maps API import
+    </script>
+</body>
+</html>

@@ -1,0 +1,108 @@
+:root {
+    --navy: #12355b;
+    --blue: #1976b9;
+    --light-blue: #eaf4fb;
+    --gold: #f2c14e;
+    --green: #218739;
+    --red: #c62828;
+    --ink: #17202a;
+    --paper: #f7f1e3;
+}
+/*reusable CSS variables for colors used in interface*/
+
+* { box-sizing: border-box; }
+/*border-box fix*/
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: Arial, Helvetica, sans-serif;
+    color: var(--ink);
+    background: linear-gradient(135deg, #dcecf8, #f7f1e3);
+}
+/*base page colors and font*/
+
+.app-shell {
+    display: grid;
+    grid-template-columns: minmax(280px, 380px) 1fr;
+    min-height: 100vh;
+    gap: 18px;
+    padding: 18px;
+}
+/* put the quiz panel and map side by side, with a gap between them, and make sure the app takes up the full height of the viewport */
+
+.quiz-panel {
+    background: var(--paper);
+    border: 2px solid #d6c59c;
+    border-radius: 14px;
+    padding: 24px;
+    box-shadow: 0 8px 22px rgb(0 0 0 / 12%);
+}
+/*quiz controls are round with shadow and padding*/
+
+h1 { margin: 0 0 10px; color: var(--navy); font-size: 2rem; }
+h2 { margin: 6px 0; font-size: 1.55rem; }
+/*h1 and h2 styles for quiz panel*/
+
+.instructions { line-height: 1.45; }
+/*make instructions easy to read*/
+
+.status-card {
+    margin: 20px 0;
+    padding: 16px;
+    border-radius: 10px;
+    background: white;
+    border-left: 6px solid var(--blue);
+}
+.round-label {
+    margin: 0;
+    color: #53606b;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: .05em;
+    font-size: .85rem;
+}
+/*round and status labels are small and uppercase*/
+
+.feedback { min-height: 44px; margin-bottom: 0; font-weight: bold; }
+.feedback.correct { color: var(--green); }
+.feedback.incorrect { color: var(--red); }
+
+.scoreboard {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    text-align: center;
+}
+.scoreboard div {
+    padding: 10px 4px;
+    border-radius: 8px;
+    background: var(--light-blue);
+}
+/*scoreboard is a grid of three boxes with light blue background*/
+.scoreboard span, .scoreboard strong { display: block; }
+.scoreboard span { font-size: .78rem; }
+.scoreboard strong { margin-top: 4px; font-size: 1.25rem; color: var(--navy); }
+
+button {
+    width: 100%;
+    margin-top: 22px;
+    padding: 13px;
+    border: 0;
+    border-radius: 8px;
+    color: white;
+    background: var(--blue);
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+}
+button:hover { background: var(--navy); }
+.high-score { margin-top: 16px; text-align: center; font-weight: bold; }
+.help-box { margin-top: 26px; line-height: 1.45; font-size: .9rem; }
+#map { min-height: 600px; border-radius: 14px; box-shadow: 0 8px 22px rgb(0 0 0 / 18%); }
+/*new game button and map need unique styling to not conflict with other buttons and elements*/
+
+@media (max-width: 800px) {
+    .app-shell { grid-template-columns: 1fr; }
+    #map { min-height: 65vh; }
+}
